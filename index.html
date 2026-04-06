@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSPC AI — Local-first intelligent agent systems</title>
+  <meta name="description" content="RSPC AI builds local-first intelligent agent systems. Inference runs on your hardware, under your control. Five editions. One codebase. One lineage.">
+  <meta name="robots" content="index, follow">
+
+  <!--
+    RSPC AI — MVP Static Site
+    Deploy to GitHub Pages: push this file as index.html to your gh-pages branch
+    or root of your repo with Pages enabled.
+
+    Custom domain (future): add a CNAME file containing rspc.tech to the repo root.
+    Temporary domain: point jodywhitlow.com via CNAME to your GitHub Pages URL.
+
+    No JavaScript required. No external dependencies beyond Google Fonts.
+    Target load time: < 2s on broadband.
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --espresso: #1A0F0A;
+      --roast:    #3D1F0F;
+      --copper:   #B87333;
+      --steam:    #8C7B6E;
+      --crema:    #F5EDE0;
+      --crema-dim:#E8DDD0;
+
+      --font-wordmark: 'Space Grotesk', Arial, sans-serif;
+      --font-body:     Arial, Helvetica, sans-serif;
+      --font-mono:     'Courier Prime', 'Courier New', Courier, monospace;
+
+      --max-width: 860px;
+      --section-gap: 5rem;
+    }
+
+    /* ── RESET ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── BASE ──────────────────────────────────────────────────── */
+    body {
+      background-color: var(--espresso);
+      color: var(--crema);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── COPPER THREAD ─────────────────────────────────────────── */
+    /* The copper rule appears between every major section.
+       It is always present. In some places it is only a line. */
+    .copper-rule {
+      border: none;
+      border-top: 1.5px solid var(--copper);
+      opacity: 0.45;
+      margin: 0;
+    }
+
+    /* ── LAYOUT ────────────────────────────────────────────────── */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: var(--section-gap) 0;
+    }
+
+    /* ── HEADER ────────────────────────────────────────────────── */
+    header {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1.5px solid var(--copper);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      font-family: var(--font-wordmark);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crema);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--copper);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steam);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--crema); }
+
+    /* ── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      padding: 5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-text {}
+
+    .edition-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-heading {
+      font-family: var(--font-wordmark);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--crema);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-heading span {
+      color: var(--copper);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--steam);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+
+    .hero-sub strong {
+      color: var(--crema);
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--copper);
+      text-decoration: none;
+      border: 1px solid var(--copper);
+      padding: 0.65rem 1.4rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--copper);
+      color: var(--espresso);
+    }
+
+    .hero-avatar {
+      flex-shrink: 0;
+      opacity: 0.88;
+    }
+
+    .hero-avatar svg {
+      width: 220px;
+      height: 220px;
+    }
+
+    /* ── ACRONYM ───────────────────────────────────────────────── */
+    .acronym {
+      background: var(--roast);
+      padding: 3rem 0;
+    }
+
+    .acronym-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid rgba(184, 115, 51, 0.2);
+    }
+
+    .acronym-item {
+      padding: 1.75rem 1.5rem;
+      border-right: 1px solid rgba(184, 115, 51, 0.2);
+      text-align: center;
+    }
+
+    .acronym-item:last-child { border-right: none; }
+
+    .acronym-letter {
+      font-family: var(--font-wordmark);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--copper);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .acronym-word {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steam);
+    }
+
+    /* ── POSITIONING ───────────────────────────────────────────── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-wordmark);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--crema);
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .section-body {
+      color: var(--steam);
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .section-body strong {
+      color: var(--crema);
+      font-weight: 400;
+    }
+
+    /* Positioning table */
+    .pos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .pos-table thead tr {
+      border-bottom: 1.5px solid var(--copper);
+    }
+
+    .pos-table th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+      text-align: left;
+      padding: 0 1rem 0.75rem 0;
+      font-weight: 400;
+    }
+
+    .pos-table td {
+      padding: 0.9rem 1rem 0.9rem 0;
+      border-bottom: 1px solid rgba(140, 123, 110, 0.15);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .pos-table td:first-child {
+      color: var(--steam);
+      text-decoration: line-through;
+      text-decoration-color: rgba(140, 123, 110, 0.4);
+    }
+
+    .pos-table td:last-child {
+      color: var(--crema);
+    }
+
+    /* ── PRODUCT FAMILY ────────────────────────────────────────── */
+    .editions {
+      background: var(--roast);
+      padding: var(--section-gap) 0;
+    }
+
+    .edition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+      margin-top: 2.5rem;
+      border: 1px solid rgba(184, 115, 51, 0.2);
+    }
+
+    .edition-card {
+      padding: 1.75rem;
+      border-right: 1px solid rgba(184, 115, 51, 0.15);
+      border-bottom: 1px solid rgba(184, 115, 51, 0.15);
+    }
+
+    .edition-card:nth-child(3n) { border-right: none; }
+
+    .edition-brand {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.3rem;
+    }
+
+    .edition-name {
+      font-family: var(--font-wordmark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--crema);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .edition-desc {
+      font-size: 0.84rem;
+      color: var(--steam);
+      line-height: 1.65;
+    }
+
+    /* ── ARCHITECTURE ──────────────────────────────────────────── */
+    .arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+
+    .arch-table thead tr {
+      border-bottom: 1.5px solid var(--copper);
+    }
+
+    .arch-table th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+      text-align: left;
+      padding: 0 0 0.75rem 0;
+      font-weight: 400;
+    }
+
+    .arch-table td {
+      padding: 0.85rem 1.5rem 0.85rem 0;
+      border-bottom: 1px solid rgba(140, 123, 110, 0.12);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .arch-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--copper);
+      white-space: nowrap;
+    }
+
+    .arch-table td:last-child {
+      color: var(--steam);
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      padding: 3rem 0 2.5rem;
+      border-top: 1.5px solid var(--copper);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--steam);
+    }
+
+    .footer-tagline strong {
+      color: var(--copper);
+      font-weight: 400;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--steam);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--copper); }
+
+    /* ── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 3rem 0 2.5rem;
+      }
+
+      .hero-avatar { display: none; }
+
+      .acronym-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .acronym-item:nth-child(2) { border-right: none; }
+      .acronym-item:nth-child(3) { border-right: 1px solid rgba(184, 115, 51, 0.2); }
+      .acronym-item { border-bottom: 1px solid rgba(184, 115, 51, 0.2); }
+
+      .footer-inner { flex-direction: column; gap: 1rem; }
+
+      .pos-table, .arch-table { font-size: 0.82rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────── -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a class="wordmark" href="/">RSPC <span>AI</span></a>
+        <nav>
+          <a href="#editions">Editions</a>
+          <a href="#architecture">Architecture</a>
+          <a href="https://github.com/rspc-tech" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:jody.whitlow@gmail.com">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO ────────────────────────────────────────────────── -->
+  <section>
+    <div class="container">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="edition-label">Reflective State Processing · Local intelligence</p>
+          <h1 class="hero-heading">Built to<br>reflect.<br><span>Designed</span><br>to endure.</h1>
+          <p class="hero-sub">
+            RSPC AI builds <strong>local-first intelligent agent systems</strong> for operators who take seriously
+            the question of where their data lives, who has access to their inference,
+            and what it means to put AI inside a workflow.
+          </p>
+          <a class="hero-cta" href="https://github.com/rspc-tech" target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </div>
+        <div class="hero-avatar" aria-hidden="true">
+          <!-- RSPC AI oscilloscope avatar -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" width="220" height="220">
+            <defs>
+              <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="softglow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <clipPath id="screen"><rect x="28" y="108" width="404" height="244" rx="8"/></clipPath>
+            </defs>
+            <rect width="460" height="460" fill="#05070e"/>
+            <rect x="22" y="102" width="416" height="256" rx="12" fill="#0a0e1a" stroke="#1a2238" stroke-width="2"/>
+            <rect x="28" y="108" width="404" height="244" rx="8" fill="#060a14"/>
+            <g clip-path="url(#screen)" stroke="#0e1828" stroke-width="1">
+              <line x1="28" y1="157" x2="432" y2="157"/>
+              <line x1="28" y1="230" x2="432" y2="230"/>
+              <line x1="28" y1="303" x2="432" y2="303"/>
+              <line x1="103" y1="108" x2="103" y2="352"/>
+              <line x1="166" y1="108" x2="166" y2="352"/>
+              <line x1="230" y1="108" x2="230" y2="352"/>
+              <line x1="292" y1="108" x2="292" y2="352"/>
+              <line x1="355" y1="108" x2="355" y2="352"/>
+              <line x1="28" y1="230" x2="432" y2="230" stroke="#121c30" stroke-width="1"/>
+              <line x1="230" y1="108" x2="230" y2="352" stroke="#121c30" stroke-width="1"/>
+            </g>
+            <line x1="40" y1="230" x2="420" y2="230" stroke="#141e32" stroke-width="1" clip-path="url(#screen)"/>
+            <path d="M 40,230 C 51,190 61,157 72,157 C 83,157 92,190 103,230 C 114,270 124,303 135,303 C 146,303 155,270 166,230 C 177,190 187,157 198,157 C 209,157 218,190 229,230 C 240,270 250,303 261,303 C 272,303 281,270 292,230 C 303,190 313,157 324,157 C 335,157 344,190 355,230 C 366,270 376,303 387,303 C 398,303 409,270 420,230" fill="none" stroke="#4a9fff" stroke-width="10" stroke-linecap="round" opacity="0.18" clip-path="url(#screen)"/>
+            <path d="M 40,230 C 51,190 61,157 72,157 C 83,157 92,190 103,230 C 114,270 124,303 135,303 C 146,303 155,270 166,230 C 177,190 187,157 198,157 C 209,157 218,190 229,230 C 240,270 250,303 261,303 C 272,303 281,270 292,230 C 303,190 313,157 324,157 C 335,157 344,190 355,230 C 366,270 376,303 387,303 C 398,303 409,270 420,230" fill="none" stroke="#cce4ff" stroke-width="3" stroke-linecap="round" filter="url(#softglow)" clip-path="url(#screen)"/>
+            <rect x="28" y="108" width="404" height="4" rx="8" fill="#0d1525" opacity="0.6"/>
+            <text x="230" y="400" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" letter-spacing="6" fill="#2a3f5f">RSPC AI</text>
+            <circle cx="424" cy="116" r="3" fill="#1a3a5c" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="copper-rule">
+
+  <!-- ── ACRONYM ──────────────────────────────────────────────── -->
+  <section class="acronym">
+    <div class="container">
+      <div class="acronym-grid">
+        <div class="acronym-item">
+          <span class="acronym-letter">R</span>
+          <span class="acronym-word">Reflective</span>
+        </div>
+        <div class="acronym-item">
+          <span class="acronym-letter">S</span>
+          <span class="acronym-word">State</span>
+        </div>
+        <div class="acronym-item">
+          <span class="acronym-letter">P</span>
+          <span class="acronym-word">Processing</span>
+        </div>
+        <div class="acronym-item">
+          <span class="acronym-letter">C</span>
+          <span class="acronym-word">Code</span>
+        </div>
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--steam); max-width: 520px; line-height: 1.75;">
+        A system that can examine what it is doing — and why — is a system you can trust.
+        That single idea connects the HVAC controllers of twenty years ago to the local AI agents of today.
+      </p>
+    </div>
+  </section>
+
+  <hr class="copper-rule">
+
+  <!-- ── POSITIONING ──────────────────────────────────────────── -->
+  <section>
+    <div class="container">
+      <p class="section-label">06 — Positioning</p>
+      <h2 class="section-heading">Local intelligence is not a constraint.<br>It is the product.</h2>
+      <p class="section-body">
+        The enterprise AI market has organised itself around a set of assumptions that RSPC AI does not share.
+        These assumptions serve the infrastructure vendors, not the operators.
+        <strong>RSPC AI is positioned against all of them — not on ideology, but on architecture.</strong>
+      </p>
+
+      <table class="pos-table">
+        <thead>
+          <tr>
+            <th>The market assumes</th>
+            <th>RSPC AI builds for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inference happens in the cloud</td>
+            <td>Inference runs on your hardware, locally</td>
+          </tr>
+          <tr>
+            <td>Scale requires per-token API pricing</td>
+            <td>Local inference has no marginal cost at scale</td>
+          </tr>
+          <tr>
+            <td>AI improves globally by learning from everyone</td>
+            <td>AI improves specifically for you, from you</td>
+          </tr>
+          <tr>
+            <td>Capability requires connectivity</td>
+            <td>Local-first is not a limitation — it is the product</td>
+          </tr>
+          <tr>
+            <td>One product fits all operator contexts</td>
+            <td>Five editions, one codebase, calibrated by operator</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="copper-rule">
+
+  <!-- ── EDITIONS ─────────────────────────────────────────────── -->
+  <section class="editions" id="editions">
+    <div class="container">
+      <p class="section-label">02 — Product family</p>
+      <h2 class="section-heading">Five editions. One codebase. One lineage.</h2>
+      <p class="section-body">
+        Every RSPC AI product shares the same architecture, the same named components, and the same founding conviction:
+        intelligence that runs on your hardware, under your control, is not a compromise.
+      </p>
+
+      <div class="edition-grid">
+        <div class="edition-card">
+          <p class="edition-brand">RSPC AI</p>
+          <p class="edition-name">Enterprise Edition</p>
+          <p class="edition-desc">The parent brand. Bespoke configuration, compliance integration, on-premises deployment. For organisations that take data residency and vendor independence seriously.</p>
+        </div>
+        <div class="edition-card">
+          <p class="edition-brand">WhitCortex</p>
+          <p class="edition-name">Power Edition</p>
+          <p class="edition-desc">Full-stack. All layers exposed. The complete instrument for operators and power users who want the full system with no abstraction between them and the machine.</p>
+        </div>
+        <div class="edition-card">
+          <p class="edition-brand">WhitCortex</p>
+          <p class="edition-name">Developer Edition</p>
+          <p class="edition-desc">API-first. Terminal-native. For operators who communicate with the agent in code, automate across the Instrument Suite, and want every layer exposed.</p>
+        </div>
+        <div class="edition-card">
+          <p class="edition-brand">WhitCortex</p>
+          <p class="edition-name">Home Edition</p>
+          <p class="edition-desc">Local-first AI for the home. Patient, private, present. For the person who understands why local matters and does not want to become a sysadmin to use it.</p>
+        </div>
+        <div class="edition-card">
+          <p class="edition-brand">Fieldlines</p>
+          <p class="edition-name">Edu Edition</p>
+          <p class="edition-desc">Stripped, open, learner-facing. Built on the principle that information should be free and accessible. For educational institutions and self-directed learners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="copper-rule">
+
+  <!-- ── ARCHITECTURE ─────────────────────────────────────────── -->
+  <section id="architecture">
+    <div class="container">
+      <p class="section-label">04 — Architecture</p>
+      <h2 class="section-heading">Named components. Defined behaviour.</h2>
+      <p class="section-body">
+        Every RSPC AI system is built from the same named components.
+        The names are consistent across all editions and all documentation.
+        They do not change by audience.
+      </p>
+
+      <table class="arch-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WhitCortex Core</td>
+            <td>The central reasoning agent. Local LLM inference, session management, tool orchestration.</td>
+          </tr>
+          <tr>
+            <td>Mono Scanner</td>
+            <td>Pre-cortical signal gate. Two-stage threat assessment before input reaches the reasoning layer. Named for a builder.</td>
+          </tr>
+          <tr>
+            <td>Reflective State Processing</td>
+            <td>The agent's self-examination loop. Examines outputs before delivery. Configurable depth per edition.</td>
+          </tr>
+          <tr>
+            <td>Deep Store</td>
+            <td>SQLite persistent memory. Facts, context, and session continuity survive restarts.</td>
+          </tr>
+          <tr>
+            <td>Signal Memory</td>
+            <td>ChromaDB vector search. Semantic retrieval across stored knowledge.</td>
+          </tr>
+          <tr>
+            <td>Instrument Suite</td>
+            <td>26 integrated tools including web search, file management, email, and full GitHub SDLC automation.</td>
+          </tr>
+          <tr>
+            <td>Meta Layer</td>
+            <td>Operator-level orchestration and override. Active in Power and Developer Editions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="copper-rule">
+
+  <!-- ── FOOTER ───────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-tagline">
+          <strong>RSPC AI</strong> &nbsp;·&nbsp; Built to reflect. Designed to endure. &nbsp;·&nbsp; v2026
+        </p>
+        <div class="footer-links">
+          <a href="https://github.com/rspc-tech" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:jody.whitlow@gmail.com">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
